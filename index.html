@@ -21,6 +21,23 @@
     <script src="index.js" type="module" defer></script>
   </head>
   <body>
-    <p>hey it is me</p>
+    <div class="container">
+      <h1>Let's Wish</h1>
+      <form action="">
+        <div class="row">
+          <label for="name">Hey, I am:</label>
+          <input type="text" name="name" id="nameId" />
+        </div>
+        <div class="row">
+          <label for="content">I wish for:</label>
+          <textarea name="content" rows="5" cols="33"></textarea>
+        </div>
+        <button type="submit" class="btn primary-btn">Make a Wish</button>
+      </form>
+      <p>
+        Hello <span class="nameEl"> </span> , Your wish
+        <span class="wish"></span> may came true.
+      </p>
+    </div>
   </body>
 </html>

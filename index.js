@@ -356,3 +356,146 @@ const validate = (email, ...functions) => {
 // console.log(validate("amil@hot.nl", v1, v2));
 
 // function practice exercise
+
+function greet() {
+  console.log(`${this.animal}, typically sleep between, ${this.sleepDuration}`);
+}
+
+const lion = {
+  animal: "Lion",
+  sleepDuration: "12 to 20 hours",
+};
+const cat = {
+  animal: "Cat",
+  sleepDuration: "4 to 6 hours",
+};
+const cow = {
+  animal: "Cow",
+  sleepDuration: "10 to 15 hours",
+};
+
+greet.call(lion);
+greet.call(cat);
+greet.call(cow);
+const xName = "amir";
+
+//
+// const inputEl = document.querySelector("input");
+// const textEl = document.querySelector("textarea");
+// const wishText = document.querySelector(".wish");
+// const nameText = document.querySelector(".nameEl");
+// const btn = document.querySelector(".btn");
+
+// function getText() {
+//   const inputValue = inputEl.value;
+// }
+// btn.addEventListener("click", (e) => {
+//   e.preventDefault();
+//   const value = inputEl.value;
+
+//   const textValue = textEl.value;
+//   console.log(value, textValue);
+//   wishText.innerText = textValue;
+//   log(textValue);
+//   nameText.innerText = value;
+//   console.log(nameText);
+// });
+
+// function log(value) {
+//   console.log("***I am a logger function***");
+//   console.log(value);
+// }
+let customers = [
+  {
+    id: 1,
+    f_name: "Abby",
+    l_name: "Thomas",
+    gender: "M",
+    married: true,
+    age: 32,
+    expense: 500,
+    purchased: ["shampoo", "toys", "book"],
+  },
+  {
+    id: 2,
+    f_name: "Jerry",
+    l_name: "Tom",
+    gender: "M",
+    married: true,
+    age: 64,
+    expense: 100,
+    purchased: ["stick", "blade"],
+  },
+  {
+    id: 3,
+    f_name: "Dianna",
+    l_name: "Cherry",
+    gender: "F",
+    married: true,
+    age: 22,
+    expense: 1500,
+    purchased: ["lipstick", "nail polish", "bag", "book"],
+  },
+  {
+    id: 4,
+    f_name: "Dev",
+    l_name: "Currian",
+    gender: "M",
+    married: true,
+    age: 82,
+    expense: 90,
+    purchased: ["book"],
+  },
+  {
+    id: 5,
+    f_name: "Maria",
+    l_name: "Gomes",
+    gender: "F",
+    married: false,
+    age: 7,
+    expense: 300,
+    purchased: ["toys"],
+  },
+];
+
+// 1. Filter method
+const fiteredPerson = customers.filter((customer) =>
+  customer.married ? customer : null
+);
+console.log(fiteredPerson);
+
+// 2. map method
+
+const newCustomers = customers.map((customers) => {
+  let title = "";
+  if (customers.married && customers.gender === "M") {
+    title = "Mr.";
+  } else if (customers.married && customers.gender === "F") {
+    title = "Mrs.";
+  } else {
+    title = "Miss";
+  }
+  customers["full_name"] = `${title} ${customers.f_name} ${customers.l_name}`;
+  return customers;
+});
+console.log(newCustomers);
+
+// 3. reduce method
+
+const reducedPerson = customers.reduce((acc, curr) => {
+  if (curr.purchased.includes("book")) {
+    return (acc + curr.age) / 2;
+  }
+  return acc;
+}, 0);
+console.log(reducedPerson);
+
+// 4.find Method and findIndex
+const findPerson = customers.find((customer) =>
+  customer.age === 7 ? customer : null
+);
+// console.log(findPerson);
+const findPersonIndex = customers.findIndex((customer) =>
+  customer.age === 7 ? customer : null
+);
+// console.log(findPersonIndex);
