@@ -481,14 +481,18 @@ const newCustomers = customers.map((customers) => {
 console.log(newCustomers);
 
 // 3. reduce method
-
+let avgCounter = 0;
 const reducedPerson = customers.reduce((acc, curr) => {
   if (curr.purchased.includes("book")) {
-    return (acc + curr.age) / 2;
+    acc += curr.age;
+    avgCounter += 1;
   }
   return acc;
 }, 0);
+
 console.log(reducedPerson);
+let totalAv = Math.floor(reducedPerson / avgCounter);
+console.log(totalAv);
 
 // 4.find Method and findIndex
 const findPerson = customers.find((customer) =>

@@ -1,0 +1,7 @@
+{
+  "cakes": [
+    { "id": 1, "name": "Chocolate", "price": 4 },
+    { "id": 2, "name": "Vanilla", "price": 3 }
+  ],
+  "orders": []
+}
