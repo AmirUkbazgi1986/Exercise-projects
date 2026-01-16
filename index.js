@@ -503,3 +503,16 @@ const findPersonIndex = customers.findIndex((customer) =>
   customer.age === 7 ? customer : null
 );
 // console.log(findPersonIndex);
+
+// fetching data for cakes for the db-backup.json file
+// fetch("http://localhost:3000/menu")
+//   .then((res) => res.json())
+//   .then((data) => {
+//     // console.log(data)
+//     data.forEach((info) => console.log(info.name));
+//   });
+fetch("http://localhost:3000/reservations?people=4")
+  .then((res) => res.json())
+  .then((data) => console.log(data));
+
+// fetching todo-exercise
